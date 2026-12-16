@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erreur serveur — Élan</title>
+    <meta name="description" content="Le serveur d’Élan a rencontré un souci temporaire. Patiente un instant puis recharge la page ou reviens au minuteur.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1c2923">
+    <meta name="color-scheme" content="light">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Élan">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Erreur serveur — Élan">
+    <meta property="og:description" content="Le serveur d’Élan a rencontré un souci temporaire. Recharge la page ou reviens au minuteur.">
+    <meta property="og:image" content="https://elan.example.com/assets/img/og-cover.png">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/index.html" aria-label="Élan, accueil">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="12" fill="#20312a"/>
+            <path d="M10 25a10 10 0 0 1 20 0" fill="none" stroke="#ff9468" stroke-width="3" stroke-linecap="round"/>
+            <path d="M7.5 28.5h25" fill="none" stroke="#f8f2e7" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8.5v3.4M12.2 11.8l2 2.6M27.8 11.8l-2 2.6" fill="none" stroke="#f8f2e7" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>élan<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="/index.html">Minuteur</a>
+          <a href="/historique.html">Historique</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="error-main" id="main" tabindex="-1">
+      <section class="error-card" aria-labelledby="errorTitle">
+        <p class="error-code" aria-hidden="true">5<em>0</em>0</p>
+        <h1 id="errorTitle">Un grain de sable dans le rouage.</h1>
+        <p>
+          Le serveur a trébuché le temps d’un instant. Tes données locales sont en sécurité dans ton navigateur : recharge la page dans quelques secondes.
+        </p>
+        <div class="error-actions">
+          <a class="btn btn-primary btn-lg" href="/index.html">Revenir au minuteur</a>
+          <a class="btn btn-outline btn-lg" href="/historique.html">Ouvrir l’historique</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>© 2026 Élan. Un espace de concentration qui reste sur ton appareil.</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="/index.html">Minuteur</a>
+          <a href="/historique.html">Historique</a>
+          <a href="/auth.html">Mon compte</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

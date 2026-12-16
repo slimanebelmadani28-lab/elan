@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Élan — Minuteur de concentration</title>
+    <meta
+      name="description"
+      content="Élan est un minuteur de concentration local-first : sessions, pauses, tâches et sons d’ambiance, sans compte en ligne ni distraction. Tes données restent dans ton navigateur."
+    >
+    <meta name="theme-color" content="#1c2923">
+    <meta name="color-scheme" content="light">
+    <meta name="author" content="Élan">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Élan">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Élan — Minuteur de concentration">
+    <meta
+      property="og:description"
+      content="Un minuteur de concentration local-first : sessions, pauses, tâches et sons d’ambiance. Tes données restent dans ton navigateur."
+    >
+    <meta property="og:image" content="https://elan.example.com/assets/img/og-cover.png">
+    <meta property="og:url" content="https://elan.example.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Élan — Minuteur de concentration">
+    <meta
+      name="twitter:description"
+      content="Un minuteur de concentration local-first : sessions, pauses, tâches et sons d’ambiance. Tes données restent dans ton navigateur."
+    >
+    <meta name="twitter:image" content="https://elan.example.com/assets/img/og-cover.png">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html" aria-label="Élan, accueil">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="12" fill="#20312a"/>
+            <path d="M10 25a10 10 0 0 1 20 0" fill="none" stroke="#ff9468" stroke-width="3" stroke-linecap="round"/>
+            <path d="M7.5 28.5h25" fill="none" stroke="#f8f2e7" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8.5v3.4M12.2 11.8l2 2.6M27.8 11.8l-2 2.6" fill="none" stroke="#f8f2e7" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>élan<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="index.html" aria-current="page">Minuteur</a>
+          <a href="historique.html">Historique</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" data-open-dialog="soundsDialog" aria-haspopup="dialog" aria-label="Ouvrir les sons d’ambiance" title="Sons d’ambiance">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10v4"/></svg>
+            <span class="btn-label">Sons</span>
+          </button>
+          <button class="icon-btn" type="button" data-open-dialog="settingsDialog" aria-haspopup="dialog" aria-label="Ouvrir les réglages" title="Réglages">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7h15M4.5 17h15"/><circle cx="9" cy="7" r="2.4" fill="#f3eee4"/><circle cx="15" cy="17" r="2.4" fill="#f3eee4"/></svg>
+            <span class="btn-label">Réglages</span>
+          </button>
+          <div class="account-slot" id="accountSlot"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main" id="main" tabindex="-1">
+      <div class="shell">
+        <section class="intro" aria-labelledby="pageTitle">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span id="todayLabel">Aujourd’hui</span></p>
+            <h1 id="pageTitle">Le calme ne se trouve pas.<br>Il se planifie.</h1>
+          </div>
+          <p class="intro-copy">
+            <span id="greetingSlot">Bonjour.</span>
+            Une chose à la fois, un créneau après l’autre. Choisis ta durée, pose ta tâche, et laisse le reste attendre.
+          </p>
+        </section>
+
+        <div class="workspace">
+          <section class="timer-card" id="timerCard" data-mode="focus" data-status="idle" aria-label="Minuteur de concentration">
+            <div class="timer-top">
+              <p class="timer-kicker" id="timerModeLabel">Session de concentration</p>
+              <div class="mode-tabs" role="group" aria-label="Type de session">
+                <button class="mode-tab" type="button" data-mode-btn="focus" aria-pressed="true">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Concentration</span>
+                </button>
+                <button class="mode-tab" type="button" data-mode-btn="short" aria-pressed="false">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Pause courte</span>
+                </button>
+                <button class="mode-tab" type="button" data-mode-btn="long" aria-pressed="false">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Pause longue</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="timer-stage">
+              <div class="timer-dial">
+                <svg class="dial" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+                  <circle class="dial-track" cx="160" cy="160" r="146"/>
+                  <circle class="dial-progress" id="dialProgress" cx="160" cy="160" r="146"/>
+                </svg>
+                <div class="dial-center">
+                  <p class="timer-status" id="timerStatus" aria-live="polite">Prête à commencer</p>
+                  <p class="timer-time" id="timerDisplay" role="timer" aria-label="Temps restant : 25 minutes 0 seconde">25:00</p>
+                  <p class="timer-caption" id="timerHint">25 min · une seule chose à la fois</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-light btn-lg" id="toggleBtn" type="button" aria-label="Démarrer la session de concentration">
+                <span class="toggle-icon" aria-hidden="true">
+                  <span class="icon-play">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.5 12 8 5.2Z"/></svg>
+                  </span>
+                  <span class="icon-pause">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.8" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.8" height="14" rx="1.2"/></svg>
+                  </span>
+                </span>
+                <span id="toggleLabel">Démarrer</span>
+              </button>
+              <div class="timer-secondary">
+                <button class="timer-ghost" id="resetBtn" type="button" aria-label="Réinitialiser le minuteur" title="Réinitialiser (R)" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 5.5V10h4.5"/></svg>
+                  <span>Réinitialiser</span>
+                </button>
+                <button class="timer-ghost" id="skipBtn" type="button" aria-label="Passer à la session suivante" title="Passer (S)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 6.2 15 12l-9.5 5.8V6.2Z"/><path d="M18.5 5.5v13"/></svg>
+                  <span>Passer</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="timer-footer">
+              <button class="task-chip" id="activeTaskChip" type="button" aria-label="Aucune tâche active. Cliquer pour en choisir une.">
+                <span class="task-chip-label">Tâche active</span>
+                <span class="task-chip-title" id="activeTaskTitle">Aucune tâche sélectionnée</span>
+              </button>
+              <p class="shortcut-hint"><kbd>Espace</kbd> pause · <kbd>R</kbd> réinitialiser · <kbd>S</kbd> passer</p>
+            </div>
+          </section>
+
+          <aside class="sidebar" aria-label="Objectif du jour et tâches">
+            <section class="panel goal-panel" id="goalPanel" aria-labelledby="goalTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Cap du jour</p>
+                  <h2 id="goalTitle">Objectif quotidien</h2>
+                </div>
+                <div class="goal-ring" id="goalRing" role="progressbar" aria-label="Progression de l’objectif du jour" aria-valuemin="0" aria-valuenow="0" aria-valuemax="8" aria-valuetext="0 séances terminées sur un objectif de 8">
+                  <span id="goalPercent">0 %</span>
+                </div>
+              </div>
+              <p class="goal-count"><strong id="goalCount">0</strong><span>sur <span id="goalTarget">8</span> séances</span></p>
+              <div class="goal-segments" id="goalSegments" style="--segments: 8" aria-hidden="true"></div>
+              <p class="goal-message" id="goalMessage">Chaque session compte. La première lance la journée.</p>
+            </section>
+
+            <section class="panel tasks-panel" aria-labelledby="tasksTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">À faire</p>
+                  <h2 id="tasksTitle">Tes tâches</h2>
+                </div>
+                <span class="count-badge" id="taskCount" aria-label="0 tâche à faire">0</span>
+              </div>
+
+              <form class="task-form" id="taskForm" novalidate>
+                <label class="sr-only" for="taskInput">Ajouter une tâche</label>
+                <input id="taskInput" name="task" type="text" maxlength="80" autocomplete="off" placeholder="Ex. Rédiger l’introduction…" aria-describedby="taskError">
+                <button class="btn btn-accent btn-icon" type="submit" aria-label="Ajouter la tâche" title="Ajouter la tâche">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </form>
+              <p class="field-error" id="taskError" role="alert" hidden></p>
+
+              <ul class="task-list" id="taskList" aria-label="Liste des tâches"></ul>
+
+              <div class="empty-state" id="taskEmpty">
+                <svg class="empty-art" viewBox="0 0 160 110" fill="none" aria-hidden="true">
+                  <ellipse cx="80" cy="97" rx="50" ry="7" fill="#e7dfd1"/>
+                  <rect x="44" y="29" width="72" height="59" rx="14" fill="#fdfaf3" stroke="#d7cebf" stroke-width="2"/>
+                  <path d="M44 43h72" stroke="#d7cebf" stroke-width="2"/>
+                  <circle cx="56" cy="36" r="2.4" fill="#d7cebf"/>
+                  <circle cx="65" cy="36" r="2.4" fill="#d7cebf"/>
+                  <path d="m58 64 8 8 18-20" stroke="#d2552f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="m116 21 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#f0c9b5"/>
+                </svg>
+                <strong>La page est blanche.</strong>
+                <span>Ajoute une première tâche et associe-la au minuteur pour suivre le temps passé dessus.</span>
+              </div>
+
+              <p class="panel-footnote">Chaque session de concentration terminée est comptée pour la tâche sélectionnée.</p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="week-strip" aria-labelledby="weekTitle">
+          <div class="week-strip-copy">
+            <p class="panel-kicker">Régularité</p>
+            <h2 id="weekTitle">Ta semaine en un regard</h2>
+            <p id="weekSummary">Pas encore de séance cette semaine. Le premier pas compte.</p>
+          </div>
+          <div class="mini-week" id="miniWeek" role="img" aria-label="Répartition des minutes de concentration sur la semaine en cours"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>© 2026 Élan. Un espace de concentration qui reste sur ton appareil.</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="index.html">Minuteur</a>
+          <a href="historique.html">Historique</a>
+          <a href="auth.html">Mon compte</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="soundsDialog" aria-labelledby="soundsTitle" aria-describedby="soundsIntro">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="modal-kicker">Atmosphère</p>
+            <h2 id="soundsTitle">Sons d’ambiance</h2>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Fermer les sons d’ambiance">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <p class="modal-intro" id="soundsIntro">
+          Des textures douces, fabriquées à la volée par ton navigateur. Rien n’est téléchargé, rien n’est envoyé ailleurs.
+        </p>
+        <div class="modal-body">
+          <p class="modal-note modal-note--warn" id="ambientUnsupported" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.2M12 16.4v.1"/></svg>
+            <span>Ton navigateur ne prend pas en charge la synthèse audio : les sons d’ambiance sont indisponibles.</span>
+          </p>
+
+          <div class="sound-list">
+            <div class="sound-row">
+              <span class="sound-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1 .6-7.95 5.2 5.2 0 0 1 9.9 1.2A3.6 3.6 0 0 1 17 15H7Z"/><path d="m9 18.2-.7 1.8M13 18.2l-.7 1.8M17 18.2l-.7 1.8"/></svg>
+              </span>
+              <div class="sound-copy">
+                <h3>Pluie fine</h3>
+                <p>Un rideau régulier, idéal pour les tâches d’écriture.</p>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Pluie fine" data-sound-toggle="rain">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="sound-row">
+              <span class="sound-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.7-3.6"/><path d="M3 12.5h15.5a2.8 2.8 0 1 1-2.7 3.6"/><path d="M3 16.5h7"/></svg>
+              </span>
+              <div class="sound-copy">
+                <h3>Vent lointain</h3>
+                <p>Une nappe profonde qui adoucit les environnements bruyants.</p>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Vent lointain" data-sound-toggle="wind">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="sound-row">
+              <span class="sound-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c2.2 0 2.2 1.6 4.5 1.6S9.7 9 12 9s2.2 1.6 4.5 1.6S18.7 9 21 9"/><path d="M3 14.2c2.2 0 2.2 1.6 4.5 1.6s2.2-1.6 4.5-1.6 2.2 1.6 4.5 1.6 2.2-1.6 4.5-1.6"/></svg>
+              </span>
+              <div class="sound-copy">
+                <h3>Vagues calmes</h3>
+                <p>Un ressac lent et enveloppant pour relâcher la mâchoire et les épaules.</p>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Vagues calmes" data-sound-toggle="waves">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="volume-row">
+            <label for="ambientVolume">Volume général</label>
+            <div class="range-wrap">
+              <input type="range" id="ambientVolume" min="0" max="100" step="1" value="50" aria-describedby="volumeValue">
+              <output id="volumeValue" for="ambientVolume">50 %</output>
+            </div>
+          </div>
+
+          <p class="modal-note">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.6v.1"/></svg>
+            <span>Les couches se cumulent. Si un son ne démarre pas tout de suite, un simple clic ou une touche pressée sur la page suffit à débloquer l’audio.</span>
+          </p>
+        </div>
+        <div class="modal-foot">
+          <div class="modal-foot-right">
+            <button class="btn btn-primary btn-sm" type="button" data-close-dialog>Terminer</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="modal modal-wide" id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="modal-kicker">Ton rythme</p>
+            <h2 id="settingsTitle">Réglages</h2>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-close-dialog aria-label="Fermer les réglages">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <form id="settingsForm" novalidate>
+          <div class="modal-body">
+            <p class="form-error" id="settingsError" role="alert" hidden></p>
+
+            <fieldset class="form-section">
+              <legend>Les durées</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="setFocus">Concentration (min)</label>
+                  <input id="setFocus" name="focus" type="number" inputmode="numeric" min="1" max="90" step="1" value="25" aria-describedby="hintFocus errFocus">
+                  <p class="field-hint" id="hintFocus">Choisis entre 1 et 90 minutes.</p>
+                  <p class="field-error" id="errFocus" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="setShort">Pause courte (min)</label>
+                  <input id="setShort" name="short" type="number" inputmode="numeric" min="1" max="60" step="1" value="5" aria-describedby="hintShort errShort">
+                  <p class="field-hint" id="hintShort">Choisis entre 1 et 60 minutes.</p>
+                  <p class="field-error" id="errShort" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="setLong">Pause longue (min)</label>
+                  <input id="setLong" name="long" type="number" inputmode="numeric" min="1" max="90" step="1" value="15" aria-describedby="hintLong errLong">
+                  <p class="field-hint" id="hintLong">Choisis entre 1 et 90 minutes.</p>
+                  <p class="field-error" id="errLong" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="setLongEvery">Pause longue toutes les</label>
+                  <input id="setLongEvery" name="longEvery" type="number" inputmode="numeric" min="2" max="8" step="1" value="4" aria-describedby="hintLongEvery errLongEvery">
+                  <p class="field-hint" id="hintLongEvery">Choisis entre 2 et 8 séances.</p>
+                  <p class="field-error" id="errLongEvery" role="alert" hidden></p>
+                </div>
+                <div class="field field--full">
+                  <label for="setDailyGoal">Objectif quotidien (séances)</label>
+                  <input id="setDailyGoal" name="dailyGoal" type="number" inputmode="numeric" min="1" max="16" step="1" value="8" aria-describedby="hintDailyGoal errDailyGoal">
+                  <p class="field-hint" id="hintDailyGoal">Choisis entre 1 et 16 séances.</p>
+                  <p class="field-error" id="errDailyGoal" role="alert" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Enchaînement & alertes</legend>
+              <div class="setting-list">
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <strong>Démarrer les pauses automatiquement</strong>
+                    <span>La pause courte ou longue s’enclenche dès la fin d’une session de concentration.</span>
+                  </div>
+                  <button class="switch" id="setAutoBreaks" type="button" role="switch" aria-checked="false" aria-label="Démarrer les pauses automatiquement">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <strong>Démarrer la concentration automatiquement</strong>
+                    <span>Une nouvelle session de concentration part toute seule à la fin d’une pause.</span>
+                  </div>
+                  <button class="switch" id="setAutoFocus" type="button" role="switch" aria-checked="false" aria-label="Démarrer la concentration automatiquement">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <strong>Carillon de fin de session</strong>
+                    <span>Un signal sonore discret retentit à la fin de chaque session et de chaque pause.</span>
+                  </div>
+                  <button class="switch" id="setSound" type="button" role="switch" aria-checked="true" aria-label="Carillon de fin de session">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy">
+                    <strong>Alertes système</strong>
+                    <span id="notificationsNote">Une alerte système est envoyée à la fin d’une session (autorisation du navigateur requise).</span>
+                  </div>
+                  <button class="switch" id="setNotifications" type="button" role="switch" aria-checked="false" aria-label="Alertes système">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="data-zone">
+              <div>
+                <h3>Tes données locales</h3>
+                <p>Tout est rangé dans ce navigateur. Exporte une sauvegarde JSON avant de changer d’appareil, ou repars d’une page blanche.</p>
+              </div>
+              <div class="data-actions">
+                <button class="btn btn-outline btn-sm" id="exportDataBtn" type="button">Exporter en JSON</button>
+                <button class="btn btn-danger-ghost btn-sm" id="resetDataBtn" type="button">Tout effacer</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="btn btn-ghost btn-sm" id="defaultSettingsBtn" type="button">Valeurs par défaut</button>
+            <div class="modal-foot-right">
+              <button class="btn btn-ghost btn-sm" type="button" data-close-dialog>Annuler</button>
+              <button class="btn btn-primary btn-sm" id="settingsSubmit" type="submit">Enregistrer</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="assets/js/timer.js"></script>
+  </body>
+</html>

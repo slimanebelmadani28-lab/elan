@@ -1,0 +1,15 @@
+{
+  "name": "elan-focus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Élan — un minuteur de concentration local-first en HTML, CSS et JavaScript, prêt pour un hébergement statique (Wasmer Edge).",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

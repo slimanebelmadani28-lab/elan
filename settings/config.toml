@@ -1,0 +1,32 @@
+[general]
+
+#### Address & Root dir
+host = "::"
+port = 8080
+root = "/public"
+
+#### Logging
+log-level = "error"
+
+#### Cache Control headers
+cache-control-headers = true
+
+#### Auto Compression
+compression = true
+
+#### Error pages
+# Relative paths are resolved under the root directory.
+page404 = "./404.html"
+page50x = "./50x.html"
+
+#### CORS & Security headers
+security-headers = true
+
+#### Directory listing
+directory-listing = false
+
+#### Worker threads
+threads-multiplier = 1
+
+#### Grace period after a graceful shutdown
+grace-period = 0
